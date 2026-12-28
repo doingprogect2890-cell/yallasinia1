@@ -1,0 +1,97 @@
+/* =========================================================
+   مخبوزات وحلواني الهدير — قسم المخابز | يلا سينا
+   ========================================================= */
+:root {
+  --ys-frame-dark: #0f172a;
+  --ys-frame-accent: #f97316;
+  --ys-frame-gold: #fbbf24;
+  --hd-brown: #78350f;
+  --hd-amber: #b45309;
+  --hd-cream: #fffbeb;
+}
+
+* {
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+}
+
+body.hd-page {
+  min-height: 100vh;
+  margin: 0;
+  color: #0f172a;
+  border: 6px solid var(--ys-frame-dark);
+  outline: 3px solid var(--ys-frame-accent);
+  outline-offset: -9px;
+  background-color: var(--hd-cream);
+  background-image:
+    repeating-linear-gradient(
+      -26deg,
+      rgba(253, 230, 138, 0.35) 0px,
+      rgba(253, 230, 138, 0.35) 24px,
+      rgba(255, 255, 255, 0.9) 24px,
+      rgba(255, 255, 255, 0.9) 52px
+    );
+  background-attachment: fixed;
+}
+
+.hd-topbar {
+  background: linear-gradient(90deg, var(--ys-frame-dark) 0%, #1e293b 65%, var(--ys-frame-accent) 100%);
+  border-bottom: 3px solid var(--ys-frame-gold);
+}
+
+.hd-hero {
+  background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #d97706 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.hd-hero-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #92400e;
+  border: 2px solid #92400e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.hd-cats-bar, .hd-cart-sidebar, .hd-custom-cake {
+  background: rgba(255, 255, 255, 0.97);
+  border: 2px solid rgba(180, 83, 9, 0.25);
+}
+
+.hd-cat-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #78350f;
+  background: #fef3c7;
+  border: 1.5px solid #fde68a;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.hd-cat-pill.is-active {
+  background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+  color: #ffffff;
+  border-color: #78350f;
+}
+
+.hd-card {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1.5px solid rgba(180, 83, 9, 0.22);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.hd-btn-primary {
+  background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+  color: #ffffff;
+}
+
+.hd-btn-primary:hover {
+  background: linear-gradient(135deg, #92400e 0%, #d97706 100%);
+}

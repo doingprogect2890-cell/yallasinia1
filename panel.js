@@ -1,0 +1,10 @@
+"use strict";
+let token="",role="";
+const $=id=>document.getElementById(id);
+async function api(path,method="GET",data){const r=await fetch('/api/panel/'+path,{method,headers:{...(token?{Authorization:'Bearer '+token}:{}),...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||'تعذر الاتصال');return j;}
+function say(t){$('message').textContent=t;}
+$('signin').onclick=async()=>{try{const j=await api('login','POST',{username:$('user').value,password:$('pass').value});token=j.token;$('pass').value='';$('login').hidden=true;$('workspace').hidden=false;await load();}catch(e){say(e.message)}};
+$('logout').onclick=()=>{token='';$('login').hidden=false;$('workspace').hidden=true;$('orders').replaceChildren();};
+$('refresh').onclick=load;
+async function act(id,action){try{await api(action==='claim'?'claim':'status','POST',action==='claim'?{orderId:id}:{orderId:id,status:action});await load();}catch(e){say(e.message)}}
+async function load(){try{const j=await api('orders');role=j.role;$('role').textContent='الدور: '+role;$('orders').replaceChildren();for(const o of j.orders){const box=document.createElement('article');box.className='order';const title=document.createElement('div');title.textContent='طلب '+o.id+' | محل '+o.store_id+' | '+o.status+' | '+(o.subtotal_piasters/100).toFixed(2)+' ج';box.append(title);const actions=role==='owner'||role==='admin'?(o.status==='new'?['accepted','cancelled']:o.status==='accepted'?['ready','cancelled']:[]):role==='driver'?(o.status==='ready'&&!o.driver_id?['claim']:o.status==='assigned'&&o.driver_id?['picked_up']:o.status==='picked_up'&&o.driver_id?['delivered']:[]):[];for(const a of actions){const b=document.createElement('button');b.textContent=({accepted:'قبول',cancelled:'إلغاء',ready:'جاهز',claim:'استلام المهمة',picked_up:'استلمت الطلب',delivered:'تم التسليم'})[a];b.onclick=()=>act(o.id,a);box.append(b)}$('orders').append(box)}say('تم تحديث '+j.orders.length+' طلب');}catch(e){say(e.message)}}

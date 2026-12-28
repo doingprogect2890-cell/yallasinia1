@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="icon" type="image/png" href="favicon.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم الـ 98 — قائمة الطعام | يلا سينا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="restaurant98.css" />
+</head>
+<body class="r98-page">
+  <header class="r98-ys-topbar text-white sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold px-3 py-2 rounded-xl flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-arrow-right"></i>
+          <img src="yalla-sina-logo.png" alt="يلا سينا" style="width:26px;height:26px;object-fit:contain" /><span>يلا سينا</span>
+        </a>
+        <div>
+          <h1 class="text-sm sm:text-base font-black leading-tight">مطعم الـ 98</h1>
+          <p class="text-[10px] text-amber-200 font-semibold">الحي الثاني - شارع تحيا مصر • 01012757757</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-1 max-w-md mx-auto">
+        <div class="relative w-full">
+          <input id="r98-search" type="text" placeholder="ابحث عن كريب، برجر، فرايز..." class="w-full bg-white text-slate-900 placeholder:text-slate-500 font-bold text-xs px-3.5 py-2 pr-9 rounded-xl shadow outline-none" />
+          <i class="fa-solid fa-magnifying-glass text-red-700 absolute right-3 top-1/2 -translate-y-1/2 text-xs"></i>
+        </div>
+      </div>
+
+      <button type="button" onclick="openR98OwnerModal()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/50 font-black text-xs px-3 py-2 rounded-xl shadow flex items-center gap-1.5 transition-all">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>صاحب المحل</span>
+      </button>
+      <a href="cart.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>السلة الموحدة</span>
+        <span id="r98-cart-count" class="bg-slate-950 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 py-4 space-y-4">
+    <!-- بانر أحمر مائل مع شارة 98 -->
+    <section class="r98-hero-wave text-white rounded-2xl p-4 sm:p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <div class="relative z-10 flex items-center gap-3.5">
+        <div class="r98-hero-badge">
+          <span class="text-xl font-black leading-none">98</span>
+          <span class="text-[10px] font-extrabold">مطعم</span>
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black">مطعم الـ 98 — كريب، برجر، فرايز، سوري</h2>
+          <p class="text-[11px] sm:text-xs text-red-50 font-semibold">أبوزنيمة • الحي الثاني شارع تحيا مصر بجوار مكتب الصحة</p>
+        </div>
+      </div>
+      <div class="relative z-10 flex items-center gap-2">
+        <a href="cart.html" class="bg-white text-red-900 hover:bg-red-50 font-black text-xs px-3.5 py-2 rounded-xl shadow">
+          إتمام الطلب
+        </a>
+      </div>
+    </section>
+
+    <!-- شريط الأقسام في سطر واحد -->
+    <section class="r98-cats-bar rounded-2xl px-3 py-2 shadow-sm">
+      <div id="r98-categories-bar" class="r98-cats-scroll flex items-center gap-2 overflow-x-auto pb-0.5"></div>
+    </section>
+
+    <!-- تخطيط القائمة + السلة الموحدة الجانبية مثل الصورة -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <section id="r98-menu-container" class="lg:col-span-9 space-y-4"></section>
+
+      <aside class="lg:col-span-3 r98-cart-sidebar rounded-2xl p-3.5 shadow-md sticky top-20 space-y-3">
+        <div class="flex items-center justify-between border-b border-red-100 pb-2">
+          <h3 class="font-black text-sm text-red-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>السلة الموحدة</span>
+          </h3>
+          <span id="r98-cart-total" class="text-xs font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">0 ج.م</span>
+        </div>
+        <div id="r98-cart-items" class="space-y-2 max-h-80 overflow-y-auto text-xs"></div>
+        <a href="cart.html" class="r98-btn-red w-full text-center font-black text-xs py-2.5 rounded-xl shadow block">
+          أكمل الطلب في السلة الموحدة
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <div id="r98-toast" class="fixed bottom-5 left-5 z-50 hidden bg-slate-950 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-2xl border border-amber-400/50"></div>
+
+  <script src="restaurant98.js"></script>
+
+  <!-- مودال صاحب محل مطعم الـ 98 لتعديل الأسعار وإخفاء/إظهار المنتجات -->
+  <div id="r98-owner-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl border-2 border-red-800 overflow-hidden">
+      <div class="bg-gradient-to-l from-red-900 to-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 class="font-black text-base">لوحة صاحب مطعم الـ 98</h3>
+          <p class="text-[11px] text-amber-200 font-semibold">تعديل الأسعار وإخفاء أو إظهار المنتجات مباشرة</p>
+        </div>
+        <button type="button" onclick="closeR98OwnerModal()" class="bg-white/15 hover:bg-white/25 text-white w-8 h-8 rounded-full font-black">×</button>
+      </div>
+
+      <div id="r98-owner-login-box" class="p-6 space-y-3">
+        <p class="text-xs font-bold text-slate-600">سجل دخول صاحب المحل (store98 / 98):</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="r98-owner-user" type="text" placeholder="اسم المستخدم (store98)" class="border rounded-xl px-3 py-2.5 text-sm font-bold outline-none focus:ring-2 focus:ring-red-400" />
+          <input id="r98-owner-pass" type="password" placeholder="كلمة المرور (98)" class="border rounded-xl px-3 py-2.5 text-sm font-bold outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div id="r98-owner-login-err" class="hidden text-xs font-black text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">بيانات الدخول غير صحيحة</div>
+        <button type="button" onclick="submitR98OwnerLogin()" class="bg-red-800 hover:bg-red-900 text-white font-black text-sm px-5 py-2.5 rounded-xl shadow w-full">دخول لإدارة المنيو</button>
+      </div>
+
+      <div id="r98-owner-panel-box" class="hidden p-4 overflow-y-auto space-y-2.5">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b">
+          <input id="r98-owner-search" type="text" oninput="renderR98OwnerList(this.value)" placeholder="ابحث عن صنف لتعديله أو إخفائه..." class="flex-1 border rounded-xl px-3 py-2 text-xs font-bold outline-none" />
+          <button type="button" onclick="logoutR98Owner()" class="bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-black px-3 py-2 rounded-xl">خروج</button>
+        </div>
+        
+        <div id="r98-owner-orders-box" class="mb-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-slate-900">أوردرات مطعم الـ 98 وحساب النسب (2% / 3%)</span>
+            <button type="button" onclick="renderR98OwnerOrders()" class="bg-slate-800 text-white px-2.5 py-1 rounded-lg font-bold">تحديث</button>
+          </div>
+          <div id="r98-owner-orders-box-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-bold"></div>
+          <div id="r98-owner-orders-box-list" class="max-h-40 overflow-y-auto space-y-1.5"></div>
+        </div>
+        <section class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl"><strong>إضافة منتج جديد (نسخة تجريبية)</strong><div class="grid gap-2 mt-2"><input id="r98-new-name" class="border p-2 rounded" placeholder="اسم المنتج"><input id="r98-new-section" class="border p-2 rounded" placeholder="القسم"><input id="r98-new-price" type="number" min="0.01" step="0.01" class="border p-2 rounded" placeholder="السعر بالجنيه"><button onclick="ysAddOwnerProduct_r98()" type="button" class="bg-emerald-700 text-white rounded p-2">حفظ المنتج الجديد</button></div><small>التغييرات الحالية محفوظة على جهاز صاحب المحل فقط، وليست منشورة لباقي العملاء.</small></section>
+        <div id="r98-owner-products-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
